@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Your Cart — GymShop{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="fw-bold mb-4 text-center">Your Cart</h2>
+
+  {% if cart_items %}
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in cart_items %}
+        <tr>
+          <td>{{ i.product.name }}</td>
+          <td>{{ i.quantity }}</td>
+          <td>${{ i.product.price }}</td>
+          <td>${{ i.product.price }} × {{ i.quantity }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h4 class="text-end mt-4">Total: ${{ total_price }}</h4>
+  <a href="{% url 'gymshopapp:listproduct' %}" class="btn btn-primary mt-3">Continue Shopping</a>
+
+  {% else %}
+  <p class="text-center text-muted mt-5">Your cart is empty 🛒</p>
+  <div class="text-center">
+    <a href="{% url 'gymshopapp:listproduct' %}" class="btn btn-outline-primary mt-3">Go Shopping</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
